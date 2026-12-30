@@ -17,11 +17,11 @@ const body = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_PROFILE_URL ?? "http://localhost:3001"),
   title: {
-    default: "BaleBelajar - Kelas Belajar Berbasis Cita-Cita Siswa",
+    default: "BaleBelajar - Bahasa Inggris, Korea, dan Keuangan Harian",
     template: "%s | BaleBelajar",
   },
   description:
-    "BaleBelajar membantu siswa belajar lewat kelas cita-cita, misi pendek, sertifikat, dan laporan yang mudah dipahami guru serta orang tua.",
+    "Belajar bahasa Inggris dan Korea, serta catat pemasukan dan pengeluaran harian di BaleBelajar. Download aplikasi Android dan versi pengujian iOS.",
   keywords: [
     "platform belajar personal",
     "kelas cita-cita siswa",

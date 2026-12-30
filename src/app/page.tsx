@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { AppDownloads } from "@/components/app-downloads";
 import {
   ArrowRight,
   Award,
@@ -165,26 +166,11 @@ const detectiveSkills = [
 ];
 
 const faqs = [
-  [
-    "Apakah BaleBelajar hanya untuk satu pelajaran?",
-    "Tidak. Untuk awal, kelas Detektif dibuka dulu sebagai contoh. Kelas lain akan dibuka bertahap.",
-  ],
-  [
-    "Kalau anak memilih cita-cita tertentu, apa yang terjadi?",
-    "Anak akan mendapat misi belajar yang sesuai dengan kelas pilihannya. Misinya pendek dan dimulai dari dasar.",
-  ],
-  [
-    "Apakah sekolah harus mengganti kurikulum?",
-    "Tidak. BaleBelajar jadi lapisan pendamping di atas kurikulum yang sudah ada.",
-  ],
-  [
-    "Apa yang dilihat guru dan orang tua?",
-    "Guru dan orang tua bisa melihat anak sudah kuat di bagian apa, perlu latihan apa, dan sertifikat apa yang didapat.",
-  ],
-  [
-    "Kenapa sekolah perlu menggunakan BaleBelajar?",
-    "Sekolah bisa mencoba dari satu kelas dulu. Setelah itu baru melihat apakah cocok untuk dipakai lebih luas.",
-  ],
+  ["Materi apa saja yang tersedia?", "BaleBelajar berfokus pada bahasa Inggris dan Korea. Belajar kosakata sehari-hari atau ikuti jalur bahasa Korea dari Hangul hingga persiapan TOPIK."],
+  ["Apa fungsi catatan keuangan?", "Kamu bisa mencatat pemasukan dan pengeluaran, memilih kategori dan dompet, serta melihat ringkasan dan diagram per kategori. Catatan tersimpan lokal di perangkat, terpisah per akun."],
+  ["Bagaimana cara mengunduh aplikasi Android?", "Buka halaman Download, pilih Download APK Android, lalu buka berkas yang selesai diunduh dan ikuti petunjuk pemasangan."],
+  ["Apakah versi iOS bisa dipasang di semua iPhone?", "Versi iOS saat ini untuk pengujian Ad Hoc. Hanya perangkat dengan UDID yang terdaftar pada provisioning profile IPA yang bisa memasangnya."],
+  ["Mengapa tombol download belum aktif?", "Tombol akan aktif setelah rilis tersedia. Jika informasi versi gagal dimuat, coba lagi atau hubungi tim BaleBelajar."],
 ];
 
 const valueCards = [
@@ -206,13 +192,14 @@ export default function HomePage() {
       <SeoJsonLd />
       <Navbar />
       <SimpleHero />
-      <CareerBlueprint />
-      <CertificateSection />
+      <AppDownloads />
       <FAQSection />
       <PilotSection />
       <Footer />
       {showLegacySections ? (
         <>
+          <CareerBlueprint />
+          <CertificateSection />
           <Hero />
           <MetricsBand />
           <TrustStrip />
@@ -247,18 +234,18 @@ function SimpleHero() {
 
           <p className="text-sm font-black uppercase text-[#0E3A5F]">BaleBelajar</p>
           <h1 className="hero-title text-balance-soft font-heading mx-auto mt-3 max-w-4xl font-black leading-[1.04] text-[#172033]">
-            Belajar jadi lebih seru saat anak tahu tujuannya.
+            Belajar bahasa, bangun kebiasaan baik setiap hari.
           </h1>
           <p className="mx-auto mt-4 max-w-xl font-bold leading-7 text-slate-500">
-            Anak memilih kelas cita-cita, mengerjakan misi pendek, lalu mendapat sertifikat.
+            Belajar bahasa Inggris dan Korea, lalu catat keuangan harianmu dalam satu aplikasi.
           </p>
 
           <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
             <Link
               className="inline-flex items-center justify-center gap-2 rounded-[8px] bg-[#F4B400] px-6 py-4 font-heading font-black text-[#0E3A5F] shadow-[0_8px_0_#C28F00] transition hover:-translate-y-0.5 active:translate-y-1 active:shadow-none"
-              href="/pilot"
+              href="/download"
             >
-              Coba Pilot Sekolah
+              Download Aplikasi
               <ArrowRight size={19} />
             </Link>
             <a
@@ -280,7 +267,7 @@ function SimpleHero() {
 
         <motion.div
           animate={{ opacity: 1, y: 0 }}
-          className="mx-auto mt-10 grid max-w-6xl gap-3 sm:grid-cols-3 lg:grid-cols-5"
+          id="akademi" className="mx-auto mt-10 scroll-mt-24 grid max-w-6xl gap-3 sm:grid-cols-3 lg:grid-cols-3"
           initial={{ opacity: 0, y: 16 }}
           transition={{ delay: 0.12 }}
         >
@@ -421,8 +408,9 @@ function Hero() {
 
 function Navbar() {
   const mobileLinks = [
+    ["Download", "/download"],
     ["Kelas", "#akademi"],
-    ["Sertifikat", "#sertifikat"],
+    ["Fitur", "#akademi"],
     ["FAQ", "#faq"],
     ["Tentang", "/tentang"],
     ["Kontak", "/kontak"],
@@ -441,8 +429,9 @@ function Navbar() {
         </Link>
         <div className="hidden items-center gap-4 text-xs font-black text-slate-600 md:flex lg:gap-6 lg:text-sm">
           <Link href="/">Beranda</Link>
+          <Link href="/download">Download</Link>
           <a className="whitespace-nowrap" href="#akademi">Kelas</a>
-          <a href="#sertifikat">Sertifikat</a>
+          <a href="#akademi">Fitur</a>
           <a href="#faq">FAQ</a>
           <Link href="/tentang">Tentang</Link>
           <Link href="/kontak">Kontak</Link>
@@ -513,69 +502,9 @@ function MascotOrbit() {
 }
 
 const heroCareerCards = [
-  {
-    icon: Search,
-    title: "BaleDetective",
-    tagline: "Amati petunjuk, uji bukti, pecahkan misteri.",
-    gradient: "linear-gradient(135deg, #1e293b 0%, #0f172a 100%)",
-    locked: false,
-  },
-  {
-    icon: PawPrint,
-    title: "BaleVet",
-    tagline: "Sains hewan, empati, dan data kesehatan.",
-    gradient: "linear-gradient(135deg, #059669 0%, #065f46 100%)",
-    locked: true,
-  },
-  {
-    icon: Languages,
-    title: "BaleLanguage",
-    tagline: "Bahasa, budaya, dan komunikasi.",
-    gradient: "linear-gradient(135deg, #db2777 0%, #9d174d 100%)",
-    locked: true,
-  },
-  {
-    icon: Brain,
-    title: "BaleCode",
-    tagline: "Logika, pola, dan aplikasi kecil.",
-    gradient: "linear-gradient(135deg, #2563eb 0%, #1e40af 100%)",
-    locked: true,
-  },
-  {
-    icon: HeartHandshake,
-    title: "BaleMed",
-    tagline: "Tubuh manusia dan hidup sehat.",
-    gradient: "linear-gradient(135deg, #0891b2 0%, #155e75 100%)",
-    locked: true,
-  },
-  {
-    icon: Compass,
-    title: "BaleBuild",
-    tagline: "Ruang, desain, dan matematika visual.",
-    gradient: "linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%)",
-    locked: true,
-  },
-  {
-    icon: Target,
-    title: "BaleBiz",
-    tagline: "Masalah, solusi, biaya, dan ide.",
-    gradient: "linear-gradient(135deg, #ea580c 0%, #9a3412 100%)",
-    locked: true,
-  },
-  {
-    icon: Sparkles,
-    title: "BaleCreator",
-    tagline: "Ide, naskah, visual, dan etika digital.",
-    gradient: "linear-gradient(135deg, #dc2626 0%, #991b1b 100%)",
-    locked: true,
-  },
-  {
-    icon: GraduationCap,
-    title: "BaleTeach",
-    tagline: "Menjelaskan, membantu, dan memimpin belajar.",
-    gradient: "linear-gradient(135deg, #16a34a 0%, #166534 100%)",
-    locked: true,
-  },
+  { icon: Languages, title: "Bahasa Inggris", tagline: "Perkaya kosakata untuk percakapan sehari-hari.", gradient: "linear-gradient(135deg, #2563eb, #1e40af)", locked: false },
+  { icon: BookOpen, title: "Bahasa Korea", tagline: "Mulai dari Hangul hingga persiapan TOPIK.", gradient: "linear-gradient(135deg, #7c3aed, #5b21b6)", locked: false },
+  { icon: BarChart3, title: "Keuangan Harian", tagline: "Catat pemasukan, pengeluaran, dan kenali kebiasaanmu.", gradient: "linear-gradient(135deg, #059669, #065f46)", locked: false },
 ];
 
 function HeroMockup() {
@@ -1500,10 +1429,11 @@ function Footer() {
         <div>
           <p className="font-heading text-xl font-black">BaleBelajar</p>
           <p className="mt-1 text-sm font-semibold text-slate-500">
-            Kelas belajar berbasis cita-cita untuk siswa.
+            Belajar bahasa Inggris, Korea, dan kelola keuangan harian.
           </p>
         </div>
         <div className="flex flex-wrap gap-4 text-sm font-bold text-slate-500">
+          <Link href="/download">Download Aplikasi</Link>
           <Link href="/kebijakan-privasi">Kebijakan Privasi</Link>
           <Link href="/ketentuan-penggunaan">Ketentuan Penggunaan</Link>
           <Link href="/kontak">Kontak</Link>
